@@ -370,9 +370,13 @@ df.with_columns(
 └──────────────────────────────┴────────────────────────────┴───────────┘
 ```
 
-##### Find cosine similarity between between two points using 2 components of a point-vector (X and Y)
+##### Find cosine similarity between two points using only X and Y
 
 ```
+df.with_columns(
+    cosine_sim=pl.col("point_1").distance.cosine_similarity_2d(pl.col("point_2"))
+)
+
 shape: (1, 3)
 ┌──────────────────────────────┬────────────────────────────┬────────────┐
 │ point_1                      ┆ point_2                    ┆ cosine_sim │
